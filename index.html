@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>모아 — 한글 이미지 에디터</title>
+  <style>
+    :root{--ink:#19221e;--muted:#68766e;--paper:#f4f5ef;--card:#fff;--line:#e1e7df;--green:#146b4b;--lime:#d9f27b;--coral:#e97557;--shadow:0 12px 35px #1d36200d}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #90bc61;outline-offset:2px}
+    .top{height:72px;padding:0 clamp(18px,4vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f9faf6}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.04em}.brand-mark{width:32px;height:32px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:18px}.top-note{color:var(--muted);font-size:13px}.wrap{max-width:1440px;margin:auto;padding:34px clamp(16px,4vw,60px) 72px}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:0 0 25px}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--green);font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.06em;line-height:1.12;margin:7px 0 9px}.hero p{margin:0;color:var(--muted);max-width:690px}.privacy{max-width:280px;border:1px solid #d7e3d2;background:#eff6e9;border-radius:14px;padding:12px 15px;color:#32563c;font-size:12px}.privacy strong{display:block;font-size:13px;margin-bottom:2px}
+    .editor{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:20px;align-items:start}.panel,.preview-card,.section-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.panel{padding:21px;display:flex;flex-direction:column;gap:18px}.group{padding-bottom:16px;border-bottom:1px solid #edf0eb}.group:last-child{border:0;padding:0}.group-title{font-weight:780;font-size:14px;display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}.tag{font-size:10px;letter-spacing:.05em;border-radius:20px;padding:3px 8px;background:#eff4ea;color:#4e7054;font-weight:750}.label{font-size:12px;color:#59665e;display:block;margin:0 0 6px;font-weight:680}.filebox{border:1px dashed #b9c9b7;border-radius:13px;padding:13px;background:#fbfcf9}.filebox input{font-size:12px;width:100%}.hint{font-size:11px;color:var(--muted);margin:7px 0 0}.field{width:100%;border:1px solid #dce3db;background:#fff;border-radius:10px;padding:9px 11px;color:var(--ink)}textarea.field{min-height:94px;resize:vertical;line-height:1.55}.row{display:flex;align-items:center;gap:10px}.row>*{min-width:0}.row .grow{flex:1}.ratio-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.ratio-btn{border:1px solid #dce3db;background:#fff;border-radius:10px;padding:8px 5px;color:#58645c;font-weight:720;font-size:12px}.ratio-btn.active{border-color:var(--green);background:#eff7f0;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.range-line{display:flex;align-items:center;gap:9px;margin:9px 0}.range-line label{width:48px;font-size:11px;color:var(--muted);font-weight:700}.range-line input[type=range]{flex:1;min-width:0;accent-color:var(--green)}.range-line output{width:37px;text-align:right;color:#34473a;font-size:11px;font-variant-numeric:tabular-nums}.color-row input[type=color]{width:40px;height:36px;border:1px solid #dce3db;border-radius:9px;padding:3px;background:#fff}.color-row .field{flex:1}.btn{border:1px solid #dce3db;background:white;border-radius:10px;padding:9px 12px;color:var(--ink);font-weight:730;font-size:12px}.btn:hover{background:#f4f7f2}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover{background:#0d573c}.btn.danger{color:#a53e30}.btn.small{padding:7px 9px;font-size:11px}.template-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.template-row .field{padding:8px;font-size:12px}.template-name{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:8px}.status{min-height:21px;font-size:12px;color:var(--green);font-weight:650}.status.error{color:#a43d31}.status.info{color:#58665c}.action-row{display:flex;gap:8px}.action-row .btn{flex:1}.json-actions{display:flex;gap:7px;flex-wrap:wrap}.json-actions input{display:none}
+    .preview-card{padding:20px;min-width:0}.preview-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.preview-title{font-weight:800;letter-spacing:-.02em}.image-meta{font-size:11px;color:var(--muted);text-align:right}.canvas-stage{background:#edf0ea;border-radius:15px;min-height:390px;padding:18px;display:grid;place-items:center;overflow:hidden}.canvas-shell{width:min(100%,650px);position:relative;line-height:0;box-shadow:0 14px 30px #17241d24;background:#dfe6dd;border-radius:4px;overflow:hidden}.canvas-shell canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}.canvas-shell canvas:active{cursor:grabbing}.preview-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}.drag-tip{font-size:11px;color:var(--muted)}.download{padding:11px 17px;font-size:13px}.notice{border-radius:11px;background:#f5f7f2;padding:10px 12px;color:#58665c;font-size:11px;margin-top:13px}
+    .section-card{margin-top:22px;padding:22px}.section-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:15px}.section-head h2{font-size:19px;letter-spacing:-.04em;margin:0 0 4px}.section-head p{font-size:12px;color:var(--muted);margin:0}.test-table-wrap{overflow:auto}.test-table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px}.test-table th{text-align:left;color:#617067;font-size:11px;background:#f7f9f5}.test-table th,.test-table td{padding:9px 10px;border-bottom:1px solid #edf0eb;vertical-align:top}.test-table td:first-child{font-weight:800;white-space:nowrap}.test-table select{padding:5px 6px;border-radius:7px;border:1px solid #dce3db;background:#fff;font-size:11px}.case-title{font-weight:700;display:block}.case-expected{color:var(--muted);font-size:11px}.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fcfdfb}.step b{display:block;color:var(--green);font-size:12px;margin-bottom:4px}.step span{font-size:12px;color:#58665c}.footer{margin-top:22px;color:#748077;font-size:11px;display:flex;justify-content:space-between;gap:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:900px){.editor{grid-template-columns:1fr}.panel{order:2}.preview-card{order:1}.canvas-stage{min-height:280px}.step-grid{grid-template-columns:1fr}.privacy{display:none}}@media(max-width:540px){.top{height:60px}.top-note{font-size:11px}.wrap{padding-top:24px}.hero{display:block}.preview-card{padding:13px}.canvas-stage{padding:10px;min-height:220px}.preview-bottom{align-items:flex-start;flex-direction:column}.download{width:100%}.panel{padding:16px}.section-card{padding:16px}.footer{display:block}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="brand-mark" aria-hidden="true">ㅁ</span>모아 <span style="font-size:12px;color:#718077;font-weight:650;letter-spacing:0">한글 이미지 에디터</span></div><div class="top-note">만들고 · 미리 보고 · 바로 저장하기</div></header>
+  <main class="wrap">
+    <section class="hero"><div><div class="eyebrow">LOCAL-FIRST CREATOR</div><h1>한 장의 이미지에,<br>나만의 문장을.</h1><p>이미지는 이 브라우저 안에서만 처리됩니다. 글을 바꾸고, 캔버스에서 위치를 끌어 옮겨 결과를 확인하세요.</p></div><aside class="privacy"><strong>🔒 파일은 기기 밖으로 전송되지 않아요</strong>권한이 있는 이미지 또는 직접 만든 이미지만 사용하세요. 내보내기는 새 PNG로 렌더링하여 원본 메타데이터를 포함하지 않습니다.</aside></section>
+    <section class="editor" aria-label="이미지 편집기">
+      <aside class="panel">
+        <div class="group"><h2 class="group-title">이미지 불러오기 <span class="tag">PNG · JPEG</span></h2><div class="filebox"><input id="imageFile" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-label="PNG 또는 JPEG 이미지 선택"><p class="hint">지원 형식: PNG, JPG, JPEG · 최대 25MB · SVG 등은 지원하지 않습니다.</p></div><div id="imageStatus" class="status info" role="status" aria-live="polite">처음에는 저작권·개인정보 걱정 없는 자체 제작 합성 배경을 사용합니다.</div></div>
+        <div class="group"><h2 class="group-title">화면비</h2><div class="ratio-list" role="group" aria-label="출력 화면비"><button class="ratio-btn active" data-ratio="1:1" type="button">1:1 정사각</button><button class="ratio-btn" data-ratio="4:5" type="button">4:5 피드</button><button class="ratio-btn" data-ratio="9:16" type="button">9:16 스토리</button></div><p class="hint">이미지 채우기 방식은 가운데 기준 자르기입니다.</p></div>
+        <div class="group"><h2 class="group-title">문구 편집 <span class="tag">즉시 반영</span></h2><label class="label" for="textInput">한글 문구</label><textarea id="textInput" class="field" maxlength="5000" placeholder="화면에 넣을 문구를 입력하세요"></textarea><p class="hint">줄바꿈을 직접 입력할 수 있어요. 문구가 길면 캔버스 너비에 맞춰 자동 줄바꿈합니다.</p><div class="range-line"><label for="fontSize">크기</label><input id="fontSize" type="range" min="24" max="180" value="72"><output id="fontOut">72</output></div><div class="color-row row"><label class="label" for="textColor" style="margin:0">색상</label><input id="textColor" type="color" value="#ffffff" aria-label="문구 색상 선택"><input id="colorText" class="field" value="#ffffff" aria-label="문구 색상 코드"></div><div class="range-line"><label for="posX">가로 위치</label><input id="posX" type="range" min="0" max="100" value="50"><output id="xOut">50%</output></div><div class="range-line"><label for="posY">세로 위치</label><input id="posY" type="range" min="0" max="100" value="78"><output id="yOut">78%</output></div></div>
+        <div class="group"><h2 class="group-title">템플릿</h2><div class="template-row"><select id="templateSelect" class="field" aria-label="템플릿 선택"></select><button id="loadTemplate" class="btn small" type="button">불러오기</button><button id="deleteTemplate" class="btn small danger" type="button">삭제</button></div><div class="template-name"><input id="templateName" class="field" maxlength="60" placeholder="새 템플릿 이름"><button id="createTemplate" class="btn small primary" type="button">현재 설정 저장</button></div><div class="action-row" style="margin-top:7px"><button id="updateTemplate" class="btn small" type="button">선택 템플릿 수정</button></div><p class="hint">이름·문구·색상·크기·위치·화면비를 이 기기에 저장합니다.</p></div>
+        <div class="group"><h2 class="group-title">템플릿 백업 · 복원</h2><div class="json-actions"><button id="exportJson" class="btn small" type="button">JSON 내보내기</button><button id="importJsonBtn" class="btn small" type="button">JSON 가져오기</button><input id="importJson" type="file" accept=".json,application/json"></div><p class="hint">가져오기는 필수 필드와 전체 내용을 먼저 검사합니다. 잘못된 파일은 저장하지 않고 기존 템플릿을 유지합니다.</p><div id="templateStatus" class="status" role="status" aria-live="polite"></div></div>
+      </aside>
+      <section class="preview-card" aria-label="편집 결과 미리보기"><div class="preview-top"><div class="preview-title">실시간 미리보기</div><div id="imageMeta" class="image-meta">합성 배경 · 1600 × 900</div></div><div class="canvas-stage"><div id="canvasShell" class="canvas-shell"><canvas id="preview" width="1080" height="1080" aria-label="편집 결과. 문구를 끌어서 위치를 바꿀 수 있습니다."></canvas></div></div><div class="preview-bottom"><div class="drag-tip">✥ 캔버스의 아무 곳이나 끌어 문구 위치를 조절하세요</div><button id="download" class="btn primary download" type="button">PNG 다운로드 ↓</button></div><div class="notice">다운로드와 미리보기는 동일한 렌더링 함수·캔버스 크기를 사용합니다. 위치와 줄바꿈은 저장 전에 화면비별로 직접 대조해 주세요.</div></section>
+    </section>
+    <section class="section-card" aria-labelledby="testHeading"><div class="section-head"><div><h2 id="testHeading">12건 극단 입력 검사 기록</h2><p>예상 결과를 정해 둔 체크리스트입니다. 각 입력을 직접 미리보기·다운로드로 확인한 뒤 상태를 기록하세요. 아직 확인하지 않은 항목은 ‘미검증’입니다.</p></div><button id="clearTests" class="btn small" type="button">검사 기록 초기화</button></div><div class="test-table-wrap"><table class="test-table"><thead><tr><th>검사 입력</th><th>예상 결과</th><th>수정 전</th><th>수정 후</th></tr></thead><tbody id="testRows"></tbody></table></div><p class="hint">대표 결함을 재현하면 같은 입력으로 수정 전 FAIL, 수정 후 PASS를 각각 직접 기록하세요. 이 앱은 실제 비교를 대신하거나 PASS를 자동으로 주장하지 않습니다.</p></section>
+    <section class="section-card" aria-labelledby="howHeading"><div class="section-head"><div><h2 id="howHeading">짧은 확인 방법</h2><p>처음 사용하는 사람도 세 단계 안에 확인할 수 있어요.</p></div></div><div class="step-grid"><div class="step"><b>① 어디로 가나요</b><span>이 페이지의 ‘이미지 불러오기’에서 권한이 있는 PNG/JPEG를 선택합니다. 파일은 기기 안에서 처리됩니다.</span></div><div class="step"><b>② 3단계 이내 무엇을 하나요</b><span>문구·색상·크기를 바꾸고 위치를 끌어 옮긴 뒤, 1:1·4:5·9:16을 각각 확인하고 PNG 다운로드를 누릅니다.</span></div><div class="step"><b>③ 무엇이 보이면 통과인가요 / 안 될 때 무엇이 보이나요</b><span>미리보기와 저장 PNG의 잘림·문구 위치·줄바꿈이 같으면 통과입니다. 지원하지 않는 형식은 거부 이유가 표시되고 기존 작업은 유지됩니다. 오류가 보이면 상태 안내를 확인하고 PNG/JPEG인지 점검하세요.</span></div></div></section>
+    <footer class="footer"><span>모아 프로토타입 · 이미지 파일을 서버로 업로드하지 않음</span><span>브라우저/기기 글꼴에 따라 글꼴 모양은 다를 수 있습니다.</span></footer>
+  </main>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const STORAGE_KEY = 'moa.templates.v1';
+  const TEST_KEY = 'moa.test-records.v1';
+  const ratios = { '1:1':[1,1], '4:5':[4,5], '9:16':[9,16] };
+  const starterTemplates = [
+    {id:'starter-square',name:'첫 문장 · 정사각',text:'오늘의 장면을\n오래 기억하기',ratio:'1:1',fontSize:72,color:'#ffffff',x:50,y:77},
+    {id:'starter-feed',name:'작은 기록 · 피드',text:'천천히, 나답게.',ratio:'4:5',fontSize:68,color:'#fff2b8',x:50,y:80},
+    {id:'starter-story',name:'잠깐의 여백 · 스토리',text:'좋은 하루는\n작은 순간에서',ratio:'9:16',fontSize:76,color:'#ffffff',x:50,y:78}
+  ];
+  const testCases = [
+    ['01 · 긴 한글 문구','한글 150자 이상. 너비 안에서 줄바꿈되고 글자 잘림·누락이 없어야 함.'],
+    ['02 · 한글·영문 혼합','한글과 영문, 숫자가 함께 렌더링되고 겹치거나 누락되지 않아야 함.'],
+    ['03 · 명시적 줄바꿈','입력한 줄바꿈이 유지되고 미리보기와 다운로드의 행 위치가 같아야 함.'],
+    ['04 · 이모지·혼합 문자','이모지가 가능한 범위에서 렌더링되고 뒤 문자열·위치가 보존되어야 함.'],
+    ['05 · 빈 문구','이미지는 정상이며 문구 없이 빈 공간이 렌더링되어야 함.'],
+    ['06 · 세로형 이미지','4:5·9:16에서 가운데 자르기 결과가 미리보기와 다운로드에서 같아야 함.'],
+    ['07 · 가로형 이미지','1:1·4:5에서 이미지 잘림과 문구 배치가 양쪽에서 같아야 함.'],
+    ['08 · 투명 PNG','투명 영역이 일관되게 표시되고 저장 PNG에서도 동일해야 함.'],
+    ['09 · 가장자리 위치','문구를 캔버스 가장자리로 옮겨도 위치·줄바꿈이 저장 결과와 같아야 함.'],
+    ['10 · 최대 크기 문구','긴 문구와 큰 글자 크기에서 줄바꿈이 일관되고 결과가 사라지지 않아야 함.'],
+    ['11 · 잘못된 JSON','구문 오류 파일을 거부하고 기존 템플릿이 그대로 남아야 함.'],
+    ['12 · 필수 항목 누락 JSON','필드 누락 파일을 거부하고 기존 템플릿·현재 편집 내용이 유지되어야 함.']
+  ];
+  const defaults = {text:starterTemplates[0].text,ratio:'1:1',fontSize:72,color:'#ffffff',x:50,y:77};
+  let state = {...defaults};
+  let source = null;
+  let sourceInfo = {name:'합성 배경',width:1600,height:900,synthetic:true};
+  let selectedTemplateId = '';
+  let templates = loadTemplates();
+  let testRecords = loadTestRecords();
+  let dragActive = false;
+
+  function validTemplate(t) {
+    return !!t && typeof t === 'object' && typeof t.id === 'string' && t.id.length > 0 &&
+      typeof t.name === 'string' && t.name.trim().length > 0 && t.name.length <= 60 &&
+      typeof t.text === 'string' && t.text.length <= 5000 && Object.prototype.hasOwnProperty.call(ratios,t.ratio) &&
+      Number.isInteger(t.fontSize) && t.fontSize >= 24 && t.fontSize <= 180 &&
+      typeof t.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(t.color) &&
+      Number.isFinite(t.x) && t.x >= 0 && t.x <= 100 && Number.isFinite(t.y) && t.y >= 0 && t.y <= 100;
+  }
+  function validateTemplateArray(list) {
+    if (!Array.isArray(list) || list.length > 100) return false;
+    const ids = new Set();
+    for (const item of list) { if (!validTemplate(item) || ids.has(item.id)) return false; ids.add(item.id); }
+    return true;
+  }
+  function loadTemplates() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw !== null) { const parsed = JSON.parse(raw); if (validateTemplateArray(parsed)) return parsed.map(t => ({id:t.id,name:t.name,text:t.text,ratio:t.ratio,fontSize:t.fontSize,color:t.color,x:t.x,y:t.y})); }
+    } catch (_) { /* 저장소 접근 실패 시 이 탭의 기본 템플릿으로 진행 */ }
+    return starterTemplates.map(t => ({...t}));
+  }
+  function persistTemplates() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(templates)); return true; }
+    catch (_) { setTemplateStatus('브라우저 저장 공간에 기록하지 못했습니다. JSON으로 백업하거나 저장 공간을 확인하세요.',true); return false; }
+  }
+  function loadTestRecords() {
+    const blank = testCases.map(() => ({before:'미검증',after:'미검증'}));
+    try { const parsed = JSON.parse(localStorage.getItem(TEST_KEY) || 'null'); if (Array.isArray(parsed) && parsed.length === testCases.length && parsed.every(r => r && ['미검증','PASS','FAIL'].includes(r.before) && ['미검증','PASS','FAIL'].includes(r.after))) return parsed; }
+    catch (_) { /* 검사 기록이 없으면 빈 기록 */ }
+    return blank;
+  }
+  function persistTests() { try { localStorage.setItem(TEST_KEY,JSON.stringify(testRecords)); } catch (_) { setTemplateStatus('검사 기록을 이 기기에 저장하지 못했습니다.',true); } }
+  function makeSynthetic() {
+    const c = document.createElement('canvas'); c.width=1600; c.height=900; const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,1600,900); g.addColorStop(0,'#183c38');g.addColorStop(.48,'#557c61');g.addColorStop(1,'#d6a16c');x.fillStyle=g;x.fillRect(0,0,1600,900);
+    x.fillStyle='rgba(247,231,188,.23)';x.beginPath();x.arc(1240,235,170,0,Math.PI*2);x.fill();
+    for(let i=0;i<9;i++){x.fillStyle=`rgba(15,48,42,${.15+i*.018})`;x.beginPath();x.ellipse(170+i*180,780-(i%3)*45,100+i*4,270-(i%2)*25,-.18,0,Math.PI*2);x.fill();}
+    x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;for(let i=0;i<7;i++){x.beginPath();x.moveTo(i*270-200,0);x.lineTo(i*270+300,900);x.stroke();}
+    return c;
+  }
+  source = makeSynthetic();
+  const canvas=$('preview'), ctx=canvas.getContext('2d');
+  function setStatus(el,message,type='') {el.textContent=message;el.className='status'+(type?' '+type:'');}
+  function setTemplateStatus(message,error=false){setStatus($('templateStatus'),message,error?'error':'');}
+  function setCanvasSize() {const [rw,rh]=ratios[state.ratio];canvas.width=1080;canvas.height=Math.round(1080*rh/rw);}
+  function graphemes(str) {
+    if (typeof Intl!=='undefined' && Intl.Segmenter) return Array.from(new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(str),s=>s.segment);
+    return Array.from(str);
+  }
+  function wrapParagraph(c,paragraph,maxWidth) {
+    if (paragraph==='') return [''];
+    const units=paragraph.match(/\S+|\s+/gu)||[]; const lines=[]; let line='';
+    for (const unit of units) {
+      if (/^\s+$/u.test(unit)) { if (!line) continue; const candidate=line+unit; if(c.measureText(candidate).width<=maxWidth){line=candidate;}else{lines.push(line.trimEnd());line='';} continue; }
+      let candidate=line+unit;
+      if(c.measureText(candidate).width<=maxWidth){line=candidate;continue;}
+      if(line.trim()){lines.push(line.trimEnd());line='';}
+      if(c.measureText(unit).width<=maxWidth){line=unit;continue;}
+      let chunk='';
+      for(const char of graphemes(unit)) { const next=chunk+char; if(chunk && c.measureText(next).width>maxWidth){lines.push(chunk);chunk=char;}else chunk=next; }
+      line=chunk;
+    }
+    lines.push(line.trimEnd()); return lines;
+  }
+  function drawComposition(target, image, config) {
+    const w=target.width,h=target.height; const c=target.getContext('2d');
+    c.clearRect(0,0,w,h);c.fillStyle='#283b34';c.fillRect(0,0,w,h);
+    if(image){const scale=Math.max(w/image.width,h/image.height),dw=image.width*scale,dh=image.height*scale;c.drawImage(image,(w-dw)/2,(h-dh)/2,dw,dh);}
+    const shade=c.createLinearGradient(0,h*.42,0,h);shade.addColorStop(0,'rgba(5,17,14,0)');shade.addColorStop(1,'rgba(5,17,14,.48)');c.fillStyle=shade;c.fillRect(0,0,w,h);
+    if(!config.text)return;
+    c.save();c.font=`700 ${config.fontSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+    const lines=config.text.split('\n').flatMap(p=>wrapParagraph(c,p,w*.88));
+    const lineHeight=config.fontSize*1.22;const blockH=lines.length*lineHeight;const centerY=h*config.y/100;
+    c.fillStyle=config.color;c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=Math.max(2,config.fontSize*.075);c.shadowColor='rgba(0,0,0,.24)';c.shadowBlur=config.fontSize*.15;c.shadowOffsetY=2;
+    for(let i=0;i<lines.length;i++){const y=centerY-blockH/2+lineHeight*(i+.5);const x=w*config.x/100;c.strokeText(lines[i],x,y,w*.9);c.fillText(lines[i],x,y,w*.9);}
+    c.restore();
+  }
+  function render() {setCanvasSize();drawComposition(canvas,source,state);$('canvasShell').style.aspectRatio=`${canvas.width} / ${canvas.height}`;}
+  function syncControls() {
+    $('textInput').value=state.text;$('fontSize').value=state.fontSize;$('fontOut').value=state.fontSize;
+    $('textColor').value=state.color;$('colorText').value=state.color;$('posX').value=state.x;$('xOut').value=state.x+'%';$('posY').value=state.y;$('yOut').value=state.y+'%';
+    document.querySelectorAll('.ratio-btn').forEach(b=>b.classList.toggle('active',b.dataset.ratio===state.ratio));render();
+  }
+  function currentConfig(){return {text:state.text,ratio:state.ratio,fontSize:Number(state.fontSize),color:state.color,x:Number(state.x),y:Number(state.y)};}
+  function renderTemplateOptions() {
+    const sel=$('templateSelect');sel.replaceChildren();
+    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=templates.length?'템플릿 선택':'저장된 템플릿 없음';sel.append(placeholder);
+    for(const t of templates){const o=document.createElement('option');o.value=t.id;o.textContent=t.name;sel.append(o);}
+    sel.value=templates.some(t=>t.id===selectedTemplateId)?selectedTemplateId:'';
+    $('deleteTemplate').disabled=!sel.value;$('updateTemplate').disabled=!sel.value;
+  }
+  function applyTemplate(t){state={text:t.text,ratio:t.ratio,fontSize:t.fontSize,color:t.color,x:t.x,y:t.y};selectedTemplateId=t.id;syncControls();renderTemplateOptions();setTemplateStatus(`‘${t.name}’ 템플릿을 불러왔습니다.`);}
+  function randomId(){return 't-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+  function snapshot(name,id=randomId()){return {id,name:name.trim(),...currentConfig()};}
+  function setImageMeta(){const suffix=sourceInfo.synthetic?'합성 배경':sourceInfo.name;$('imageMeta').textContent=`${suffix} · ${sourceInfo.width} × ${sourceInfo.height}`;}
+
+  $('imageFile').addEventListener('change',async e=>{
+    const file=e.target.files&&e.target.files[0];if(!file)return;
+    const ext=(file.name.split('.').pop()||'').toLowerCase();const extensionOK=['png','jpg','jpeg'].includes(ext);const mimeOK=['image/png','image/jpeg'].includes(file.type);
+    if(file.size>25*1024*1024){setStatus($('imageStatus'),'파일이 25MB를 초과하여 열지 않았습니다. 기존 작업은 유지됩니다.','error');e.target.value='';return;}
+    if(!extensionOK||(!mimeOK&&file.type!=='')||(file.type==='image/png'&&ext!=='png')||(file.type==='image/jpeg'&&!['jpg','jpeg'].includes(ext))){setStatus($('imageStatus'),'지원하지 않는 형식입니다. PNG 또는 JPEG 파일을 선택하세요. 기존 이미지와 편집 내용은 유지됩니다.','error');e.target.value='';return;}
+    try {
+      let decoded;
+      if('createImageBitmap' in window){decoded=await createImageBitmap(file);}
+      else {decoded=await new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('decode'))};im.src=u;});}
+      if(!decoded.width||!decoded.height||decoded.width>16000||decoded.height>16000){if(decoded.close)decoded.close();throw new Error('dimension');}
+      if(source&&source!==decoded&&source.close)source.close();source=decoded;sourceInfo={name:file.name,width:decoded.width,height:decoded.height,synthetic:false};setImageMeta();render();setStatus($('imageStatus'),`불러왔습니다: ${file.name} (${decoded.width} × ${decoded.height}). 원본은 변경하지 않았습니다.`); 
+    } catch(err) {const msg=err&&err.message==='dimension'?'이미지 크기(최대 한 변 16,000px)를 지원하지 않습니다. 기존 작업은 유지됩니다.':'이미지를 읽을 수 없습니다. 손상되었거나 실제 형식이 다를 수 있습니다. 기존 작업은 유지됩니다.';setStatus($('imageStatus'),msg,'error');}
+    e.target.value='';
+  });
+  document.querySelectorAll('.ratio-btn').forEach(b=>b.addEventListener('click',()=>{state.ratio=b.dataset.ratio;syncControls();}));
+  $('textInput').addEventListener('input',e=>{state.text=e.target.value;render();});
+  $('fontSize').addEventListener('input',e=>{state.fontSize=Number(e.target.value);$('fontOut').value=state.fontSize;render();});
+  $('textColor').addEventListener('input',e=>{state.color=e.target.value;$('colorText').value=state.color;render();});
+  $('colorText').addEventListener('change',e=>{if(/^#[0-9a-fA-F]{6}$/.test(e.target.value)){state.color=e.target.value.toLowerCase();$('textColor').value=state.color;render();}else{e.target.value=state.color;setTemplateStatus('색상은 #RRGGBB 형식이어야 합니다.',true);}});
+  $('posX').addEventListener('input',e=>{state.x=Number(e.target.value);$('xOut').value=state.x+'%';render();});
+  $('posY').addEventListener('input',e=>{state.y=Number(e.target.value);$('yOut').value=state.y+'%';render();});
+  function dragTo(e){const r=canvas.getBoundingClientRect();state.x=Math.max(0,Math.min(100,Math.round((e.clientX-r.left)/r.width*100)));state.y=Math.max(0,Math.min(100,Math.round((e.clientY-r.top)/r.height*100)));$('posX').value=state.x;$('xOut').value=state.x+'%';$('posY').value=state.y;$('yOut').value=state.y+'%';render();}
+  canvas.addEventListener('pointerdown',e=>{dragActive=true;canvas.setPointerCapture(e.pointerId);dragTo(e);});canvas.addEventListener('pointermove',e=>{if(dragActive)dragTo(e);});canvas.addEventListener('pointerup',()=>{dragActive=false;});canvas.addEventListener('pointercancel',()=>{dragActive=false;});
+  $('download').addEventListener('click',()=>{try{render();canvas.toBlob(blob=>{if(!blob){setTemplateStatus('PNG를 만들지 못했습니다. 문구 길이와 브라우저 메모리를 확인하세요.',true);return;}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`moa-${state.ratio.replace(':','x')}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},'image/png');}catch(_){setTemplateStatus('다운로드를 만들지 못했습니다. 브라우저에서 다시 시도하세요.',true);}});
+  $('templateSelect').addEventListener('change',e=>{selectedTemplateId=e.target.value;renderTemplateOptions();});
+  $('loadTemplate').addEventListener('click',()=>{const t=templates.find(t=>t.id===$('templateSelect').value);if(t)applyTemplate(t);});
+  $('createTemplate').addEventListener('click',()=>{const name=$('templateName').value.trim();if(!name){setTemplateStatus('템플릿 이름을 입력하세요.',true);$('templateName').focus();return;}if(templates.length>=100){setTemplateStatus('템플릿은 최대 100개까지 저장할 수 있습니다.',true);return;}const t=snapshot(name);templates=[...templates,t];selectedTemplateId=t.id;persistTemplates();renderTemplateOptions();$('templateName').value='';setTemplateStatus(`‘${name}’ 템플릿을 저장했습니다.`);});
+  $('updateTemplate').addEventListener('click',()=>{const id=$('templateSelect').value;const old=templates.find(t=>t.id===id);if(!old)return;const name=$('templateName').value.trim()||old.name;templates=templates.map(t=>t.id===id?snapshot(name,id):t);selectedTemplateId=id;persistTemplates();renderTemplateOptions();$('templateName').value='';setTemplateStatus(`‘${name}’ 템플릿을 수정했습니다.`);});
+  $('deleteTemplate').addEventListener('click',()=>{const id=$('templateSelect').value;const old=templates.find(t=>t.id===id);if(!old)return;templates=templates.filter(t=>t.id!==id);selectedTemplateId='';persistTemplates();renderTemplateOptions();setTemplateStatus(`‘${old.name}’ 템플릿을 삭제했습니다.`);});
+  $('exportJson').addEventListener('click',()=>{const payload={format:'moa-template-library',version:1,templates};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='moa-templates.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);setTemplateStatus('템플릿 JSON을 내보냈습니다.');});
+  $('importJsonBtn').addEventListener('click',()=>$('importJson').click());
+  $('importJson').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{if(file.size>1024*1024)throw new Error('파일 크기는 1MB 이하여야 합니다.');const data=JSON.parse(await file.text());if(!data||data.format!=='moa-template-library'||data.version!==1||!Object.prototype.hasOwnProperty.call(data,'templates')||!validateTemplateArray(data.templates))throw new Error('필수 필드 또는 템플릿 형식이 올바르지 않습니다.');const safe=data.templates.map(t=>({id:t.id,name:t.name,text:t.text,ratio:t.ratio,fontSize:t.fontSize,color:t.color,x:t.x,y:t.y}));templates=safe;selectedTemplateId='';persistTemplates();renderTemplateOptions();setTemplateStatus(`${safe.length}개 템플릿을 복원했습니다. 현재 편집 내용은 유지됩니다.`);}catch(err){setTemplateStatus(`JSON을 가져오지 않았습니다: ${err.message||'파일을 읽을 수 없습니다.'} 기존 템플릿과 편집 내용은 유지됩니다.`,true);}e.target.value='';});
+
+  function renderTests(){const body=$('testRows');body.replaceChildren();testCases.forEach((item,i)=>{const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=item[0];const b=document.createElement('td');b.textContent=item[1];tr.append(a,b);for(const key of ['before','after']){const td=document.createElement('td');const sel=document.createElement('select');sel.setAttribute('aria-label',`${item[0]} ${key==='before'?'수정 전':'수정 후'} 결과`);for(const v of ['미검증','FAIL','PASS']){const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o);}sel.value=testRecords[i][key];sel.addEventListener('change',()=>{testRecords[i][key]=sel.value;persistTests();});td.append(sel);tr.append(td);}body.append(tr);});}
+  $('clearTests').addEventListener('click',()=>{testRecords=testCases.map(()=>({before:'미검증',after:'미검증'}));persistTests();renderTests();});
+  renderTemplateOptions();if(templates.length){state={text:templates[0].text,ratio:templates[0].ratio,fontSize:templates[0].fontSize,color:templates[0].color,x:templates[0].x,y:templates[0].y};selectedTemplateId=templates[0].id;}syncControls();setImageMeta();renderTests();
+})();
+</script>
+</body>
+</html>
